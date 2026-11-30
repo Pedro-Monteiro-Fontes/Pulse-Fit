@@ -1,12 +1,12 @@
 import 'dotenv/config';
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import swaggerUi from 'swagger-ui-express';
-import swaggerJSDoc from 'swagger-jsdoc';
 import { env } from '@/config/env';
 import { errorHandler } from '@/middlewares/errorHandler';
 import apiRoutes from '@/routes';
+import cors from 'cors';
+import express from 'express';
+import helmet from 'helmet';
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
 
 const app = express();
 
@@ -44,7 +44,7 @@ app.use('/api', apiRoutes);
 
 app.use(errorHandler);
 
-app.listen(env.PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${env.PORT}`);
-  console.log(`📚 Swagger docs at http://localhost:${env.PORT}/docs`);
+app.listen(env.PORT, '0.0.0.0', () => {
+  console.info(`🚀 Server running on http://localhost:${env.PORT}`);
+  console.info(`📚 Swagger docs at http://localhost:${env.PORT}/docs`);
 });

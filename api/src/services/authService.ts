@@ -1,13 +1,13 @@
-import bcrypt from 'bcrypt';
+import { signToken } from '@/config/jwt';
 import { usuarioRepository } from '@/repositories/usuarioRepository';
-import { signToken, JwtPayload } from '@/config/jwt';
+import bcrypt from 'bcrypt';
 
 export const authService = {
   async register(data: { nome: string; email: string; senha: string }) {
     const exists = await usuarioRepository.findByEmail(data.email);
     if (exists) {
       const err = new Error('Email já cadastrado');
-      (err as any).statusCode = 409;
+      (err as { statusCode?: number }).statusCode = 409;
       throw err;
     }
     const senhaHash = await bcrypt.hash(data.senha, 10);
@@ -24,13 +24,13 @@ export const authService = {
     const user = await usuarioRepository.findByEmail(data.email);
     if (!user) {
       const err = new Error('Credenciais inválidas');
-      (err as any).statusCode = 401;
+      (err as { statusCode?: number }).statusCode = 401;
       throw err;
     }
     const valid = await bcrypt.compare(data.senha, user.senhaHash);
     if (!valid) {
       const err = new Error('Credenciais inválidas');
-      (err as any).statusCode = 401;
+      (err as { statusCode?: number }).statusCode = 401;
       throw err;
     }
     const token = signToken({ sub: String(user.id), email: user.email, role: 'admin' });
@@ -41,7 +41,7 @@ export const authService = {
     const user = await usuarioRepository.findById(parseInt(userId));
     if (!user) {
       const err = new Error('Usuário não encontrado');
-      (err as any).statusCode = 404;
+      (err as { statusCode?: number }).statusCode = 404;
       throw err;
     }
     return { id: user.id, nome: user.nome, email: user.email };

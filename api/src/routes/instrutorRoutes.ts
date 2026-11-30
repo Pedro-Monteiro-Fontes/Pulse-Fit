@@ -1,8 +1,8 @@
-import { Router } from 'express';
 import { instrutorController } from '@/controllers/instrutorController';
+import { authenticate } from '@/middlewares/auth';
 import { validate } from '@/middlewares/validarBody';
 import { instrutorCreateSchema, instrutorUpdateSchema } from '@pulse-fit/shared';
-import { authenticate } from '@/middlewares/auth';
+import { Router } from 'express';
 
 const router = Router();
 

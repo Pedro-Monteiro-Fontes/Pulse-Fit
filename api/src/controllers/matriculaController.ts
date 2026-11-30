@@ -1,5 +1,5 @@
-import { Request, Response } from 'express';
 import { matriculaService } from '@/services/matriculaService';
+import { Request, Response } from 'express';
 
 export const matriculaController = {
   async create(req: Request, res: Response) {

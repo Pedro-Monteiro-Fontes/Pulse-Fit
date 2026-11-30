@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import instrutorRoutes from './instrutorRoutes';
-import modalidadeRoutes from './modalidadeRoutes';
 import alunoRoutes from './alunoRoutes';
-import matriculaRoutes from './matriculaRoutes';
 import authRoutes from './authRoutes';
+import instrutorRoutes from './instrutorRoutes';
+import matriculaRoutes from './matriculaRoutes';
+import modalidadeRoutes from './modalidadeRoutes';
 
 const router = Router();
 

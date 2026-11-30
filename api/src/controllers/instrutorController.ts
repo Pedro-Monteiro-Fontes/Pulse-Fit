@@ -1,5 +1,5 @@
-import { Request, Response } from 'express';
 import { instrutorService } from '@/services/instrutorService';
+import { Request, Response } from 'express';
 
 export const instrutorController = {
   async create(req: Request, res: Response) {

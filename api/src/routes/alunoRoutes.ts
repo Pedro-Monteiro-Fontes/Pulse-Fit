@@ -1,8 +1,8 @@
-import { Router } from 'express';
 import { alunoController } from '@/controllers/alunoController';
+import { authenticate } from '@/middlewares/auth';
 import { validate } from '@/middlewares/validarBody';
 import { alunoCreateSchema, alunoUpdateSchema } from '@pulse-fit/shared';
-import { authenticate } from '@/middlewares/auth';
+import { Router } from 'express';
 
 const router = Router();
 

@@ -1,5 +1,7 @@
 /** @type {import('eslint').Linter.Config[]} */
-export default [
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
   {
     ignores: [
       'node_modules/',
@@ -16,6 +18,7 @@ export default [
       '**/*.config.ts',
     ],
   },
+  ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx,js,jsx}'],
     languageOptions: {
@@ -35,12 +38,6 @@ export default [
       },
     },
     rules: {
-      // TypeScript recommended
-      '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      '@typescript-eslint/consistent-type-imports': 'error',
-      '@typescript-eslint/no-floating-promises': 'warn',
-
       // General best practices
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'no-debugger': 'warn',
@@ -48,7 +45,6 @@ export default [
       'curly': ['error', 'all'],
       'no-var': 'error',
       'prefer-const': 'error',
-      'no-unused-vars': 'off', // Handled by @typescript-eslint
     },
   },
   {
@@ -67,8 +63,7 @@ export default [
       },
     },
     rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
       'no-console': 'off',
     },
-  },
-];
+  }
+);

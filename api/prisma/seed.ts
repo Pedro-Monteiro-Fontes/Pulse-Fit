@@ -21,7 +21,9 @@ function generateValidCPF(): string {
 
 function generateValidCREF(): string {
   const num = String(Math.floor(100000 + Math.random() * 900000));
-  const uf = ['SP', 'RJ', 'MG', 'RS', 'PR', 'SC', 'BA', 'GO', 'PE', 'CE'][Math.floor(Math.random() * 10)];
+  const uf = ['SP', 'RJ', 'MG', 'RS', 'PR', 'SC', 'BA', 'GO', 'PE', 'CE'][
+    Math.floor(Math.random() * 10)
+  ];
   return `${num.slice(0, 3)}-${num.slice(3, 6)}/${uf}`;
 }
 
@@ -37,25 +39,82 @@ async function main() {
   console.log('👨‍🏫 Criando instrutores...');
   const instrutores = await Promise.all(
     [
-      { nome: 'Carlos Eduardo Silva', email: 'carlos.silva@pulsefit.com', telefone: '(11) 99999-1111', cref: '123-456/SP' },
-      { nome: 'Mariana Oliveira', email: 'mariana.oliveira@pulsefit.com', telefone: '(11) 99999-2222', cref: '234-567/RJ' },
-      { nome: 'Roberto Santos', email: 'roberto.santos@pulsefit.com', telefone: '(11) 99999-3333', cref: '345-678/MG' },
-      { nome: 'Fernanda Lima', email: 'fernanda.lima@pulsefit.com', telefone: '(11) 99999-4444', cref: '456-789/RS' },
-      { nome: 'Ricardo Costa', email: 'ricardo.costa@pulsefit.com', telefone: '(11) 99999-5555', cref: '567-890/PR' },
+      {
+        nome: 'Carlos Eduardo Silva',
+        email: 'carlos.silva@pulsefit.com',
+        telefone: '(11) 99999-1111',
+        cref: '123-456/SP',
+      },
+      {
+        nome: 'Mariana Oliveira',
+        email: 'mariana.oliveira@pulsefit.com',
+        telefone: '(11) 99999-2222',
+        cref: '234-567/RJ',
+      },
+      {
+        nome: 'Roberto Santos',
+        email: 'roberto.santos@pulsefit.com',
+        telefone: '(11) 99999-3333',
+        cref: '345-678/MG',
+      },
+      {
+        nome: 'Fernanda Lima',
+        email: 'fernanda.lima@pulsefit.com',
+        telefone: '(11) 99999-4444',
+        cref: '456-789/RS',
+      },
+      {
+        nome: 'Ricardo Costa',
+        email: 'ricardo.costa@pulsefit.com',
+        telefone: '(11) 99999-5555',
+        cref: '567-890/PR',
+      },
     ].map(d => prisma.instrutor.create({ data: d }))
   );
 
   console.log('🏋️ Criando modalidades...');
   const modalidades = await Promise.all(
     [
-      { nome: 'Musculação', descricao: 'Treino de força com pesos livres e máquinas', instrutorId: instrutores[0].id },
-      { nome: 'CrossFit', descricao: 'Treino funcional de alta intensidade', instrutorId: instrutores[0].id },
-      { nome: 'Pilates', descricao: 'Controle muscular, flexibilidade e postura', instrutorId: instrutores[1].id },
-      { nome: 'Yoga', descricao: 'Equilíbrio, respiração e meditação', instrutorId: instrutores[1].id },
-      { nome: 'Spinning', descricao: 'Ciclismo indoor com música motivadora', instrutorId: instrutores[2].id },
-      { nome: 'Boxe', descricao: 'Técnica de boxe e condicionamento físico', instrutorId: instrutores[2].id },
-      { nome: 'Funcional', descricao: 'Movimentos naturais do dia a dia', instrutorId: instrutores[3].id },
-      { nome: 'Alongamento', descricao: 'Flexibilidade e prevenção de lesões', instrutorId: instrutores[4].id },
+      {
+        nome: 'Musculação',
+        descricao: 'Treino de força com pesos livres e máquinas',
+        instrutorId: instrutores[0].id,
+      },
+      {
+        nome: 'CrossFit',
+        descricao: 'Treino funcional de alta intensidade',
+        instrutorId: instrutores[0].id,
+      },
+      {
+        nome: 'Pilates',
+        descricao: 'Controle muscular, flexibilidade e postura',
+        instrutorId: instrutores[1].id,
+      },
+      {
+        nome: 'Yoga',
+        descricao: 'Equilíbrio, respiração e meditação',
+        instrutorId: instrutores[1].id,
+      },
+      {
+        nome: 'Spinning',
+        descricao: 'Ciclismo indoor com música motivadora',
+        instrutorId: instrutores[2].id,
+      },
+      {
+        nome: 'Boxe',
+        descricao: 'Técnica de boxe e condicionamento físico',
+        instrutorId: instrutores[2].id,
+      },
+      {
+        nome: 'Funcional',
+        descricao: 'Movimentos naturais do dia a dia',
+        instrutorId: instrutores[3].id,
+      },
+      {
+        nome: 'Alongamento',
+        descricao: 'Flexibilidade e prevenção de lesões',
+        instrutorId: instrutores[4].id,
+      },
     ].map(d => prisma.modalidade.create({ data: d }))
   );
 
@@ -63,10 +122,26 @@ async function main() {
   const alunos = await Promise.all(
     Array.from({ length: 20 }, (_, i) => {
       const names = [
-        'Ana Paula Souza', 'Bruno Henrique', 'Carla Mendes', 'Diego Alves', 'Eduarda Ribeiro',
-        'Felipe Carvalho', 'Gabriela Ferreira', 'Hugo Martins', 'Isabela Gomes', 'João Pedro',
-        'Larissa Dias', 'Mateus Rocha', 'Natália Barbosa', 'Otávio Nunes', 'Patrícia Cardoso',
-        'Rafael Moreira', 'Sofia Araújo', 'Thiago Monteiro', 'Vanessa Teixeira', 'William Campos'
+        'Ana Paula Souza',
+        'Bruno Henrique',
+        'Carla Mendes',
+        'Diego Alves',
+        'Eduarda Ribeiro',
+        'Felipe Carvalho',
+        'Gabriela Ferreira',
+        'Hugo Martins',
+        'Isabela Gomes',
+        'João Pedro',
+        'Larissa Dias',
+        'Mateus Rocha',
+        'Natália Barbosa',
+        'Otávio Nunes',
+        'Patrícia Cardoso',
+        'Rafael Moreira',
+        'Sofia Araújo',
+        'Thiago Monteiro',
+        'Vanessa Teixeira',
+        'William Campos',
       ];
       const birthYear = 1980 + Math.floor(Math.random() * 25);
       const birthMonth = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
@@ -106,13 +181,20 @@ async function main() {
   console.log('👤 Criando usuários...');
   const senhaHash = await bcrypt.hash('123456', 10);
   await Promise.all([
-    prisma.usuario.create({ data: { nome: 'Admin Pulse', email: 'admin@pulsefit.com', senhaHash } }),
-    prisma.usuario.create({ data: { nome: 'Recepção', email: 'recepcao@pulsefit.com', senhaHash } }),
+    prisma.usuario.create({
+      data: { nome: 'Admin Pulse', email: 'admin@pulsefit.com', senhaHash },
+    }),
+    prisma.usuario.create({
+      data: { nome: 'Recepção', email: 'recepcao@pulsefit.com', senhaHash },
+    }),
   ]);
 
   console.log('✅ Seed concluído com sucesso!');
 }
 
 main()
-  .catch(e => { console.error(e); process.exit(1); })
+  .catch(e => {
+    console.error(e);
+    process.exit(1);
+  })
   .finally(() => prisma.$disconnect());

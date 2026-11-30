@@ -1,8 +1,8 @@
-import { Router } from 'express';
 import { authController } from '@/controllers/authController';
+import { authenticate } from '@/middlewares/auth';
 import { validate } from '@/middlewares/validarBody';
 import { usuarioCreateSchema, usuarioLoginSchema } from '@pulse-fit/shared';
-import { authenticate } from '@/middlewares/auth';
+import { Router } from 'express';
 
 const router = Router();
 

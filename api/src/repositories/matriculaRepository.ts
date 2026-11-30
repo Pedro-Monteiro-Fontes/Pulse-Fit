@@ -33,9 +33,10 @@ export const matriculaRepository = {
   findByAlunoAndModalidade: (alunoId: number, modalidadeId: number) =>
     prisma.matricula.findUnique({ where: { alunoId_modalidadeId: { alunoId, modalidadeId } } }),
 
-  update: (id: number, data: Partial<{ alunoId: number; modalidadeId: number; dataInicio: Date; status: string }>) =>
-    prisma.matricula.update({ where: { id }, data }),
+  update: (
+    id: number,
+    data: Partial<{ alunoId: number; modalidadeId: number; dataInicio: Date; status: string }>
+  ) => prisma.matricula.update({ where: { id }, data }),
 
-  delete: (id: number) =>
-    prisma.matricula.delete({ where: { id } }),
+  delete: (id: number) => prisma.matricula.delete({ where: { id } }),
 };

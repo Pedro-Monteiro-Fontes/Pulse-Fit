@@ -1,12 +1,11 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
+import { JwtPayload, verifyToken } from '../config/jwt';
 import { prisma } from '../config/prisma';
-import { verifyToken, JwtPayload } from '../config/jwt';
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: JwtPayload;
-    }
+// Extend Express Request type
+declare module 'express' {
+  interface Request {
+    user?: JwtPayload;
   }
 }
 
@@ -40,7 +39,9 @@ export async function optionalAuth(req: Request, res: Response, next: NextFuncti
   try {
     const payload = verifyToken(token);
     const user = await prisma.usuario.findUnique({ where: { id: Number(payload.sub) } });
-    if (user) req.user = payload;
+    if (user) {
+      req.user = payload;
+    }
   } catch {
     // ignore invalid token
   }

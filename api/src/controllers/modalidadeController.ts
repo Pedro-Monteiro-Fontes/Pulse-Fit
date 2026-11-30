@@ -1,5 +1,5 @@
-import { Request, Response } from 'express';
 import { modalidadeService } from '@/services/modalidadeService';
+import { Request, Response } from 'express';
 
 export const modalidadeController = {
   async create(req: Request, res: Response) {
